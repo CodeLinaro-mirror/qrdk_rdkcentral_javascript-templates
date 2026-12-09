@@ -742,6 +742,8 @@ static void process_includes(char* buf, size_t buflen, growing_buffer* tbuf)
     }
     else
     {
+      if(block.need_free)
+        free(block.start);
       break;
     }
   }
