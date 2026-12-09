@@ -625,6 +625,9 @@ static int template_make_include(char** bufcur, size_t* buflen, template_block* 
     }
     else
     {
+      free(block->start);
+      block->start = NULL;
+      block->len = 0;
       /*if include had previously been included once*/
       block->type = template_block_code;
       *bufcur = cur;
